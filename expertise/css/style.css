@@ -273,3 +273,6 @@ html body .intelligence-card h3{letter-spacing:.03em!important}
 @media(min-width:801px){.hero{padding-bottom:3.9rem}}
 /* 20.11.2026, просьбы заказчика: «отступ ниже МЕЖДУНАРОДНАЯ ЭКСПЕРТИЗА — таким же, как сверху» (ответ «под самим заголовком»; выровнено по видимому расстоянию, margin 38 px: над 54 / под 53 px на 1440), затем «Поиск партнёров. Прямые переговоры. Подготовка сделки. — подними выше»: строка поднята, margin-top 38 → 16 px (было до всех правок ≈7 px) */
 @media(min-width:801px){.hero-subtitle{margin-top:16px}}
+
+/* защита от горизонтальной прокрутки на телефонах (iOS учитывает только вместе с body); clip, а не hidden, — не ломает sticky */
+html,body{overflow-x:clip}

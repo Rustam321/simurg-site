@@ -27,3 +27,6 @@ a.contract-note:hover .doc-download__icon{transform:translateY(.1875rem)}
 .doc-toast.is-on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){a.contract-note,.doc-download__icon,.doc-toast{transition:none}a.contract-note:hover .doc-download__icon{transform:none}}
 
+
+/* защита от горизонтальной прокрутки на телефонах (iOS учитывает только вместе с body); clip, а не hidden, — не ломает sticky */
+html,body{overflow-x:clip}

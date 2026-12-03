@@ -49,7 +49,7 @@
   .simurg-leadership__role { font-size: .75rem; }
 }
 @container simurg-leadership (max-width: 24rem) {
-  .simurg-leadership__grid { grid-template-columns: 1fr; gap: 2rem; }
+  .simurg-leadership__grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .simurg-leadership__card { width: min(100%, 17.5rem); justify-self: center; }
   .simurg-leadership__name { font-size: 1rem; }
 }

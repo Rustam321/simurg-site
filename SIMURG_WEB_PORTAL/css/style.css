@@ -39,7 +39,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #56a6ff;outline-offset:4p
 h1{font-size:1.875rem;line-height:1.12;font-weight:700;letter-spacing:.005rem}
 .hero-description{font-size:.9375rem;line-height:1.4;margin:.375rem auto .5rem;max-width:36rem}
 /* кнопки «голосовой диалог / написать сообщение»: обе одного размера 208×46px (07.11.2026, просьба заказчика: «ещё уменьшить» и «одного размера»; было 305×78 и 278×78); подпись 15px (при 17px «ГОЛОСОВОЙ ДИАЛОГ» не помещается в 208px), значок 30px, высота ≥44px — касание */
-.communication-actions{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;max-width:26.75rem;margin-inline:auto}
+.communication-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.75rem;max-width:26.75rem;margin-inline:auto}
 .communication-button{display:flex;align-items:center;gap:.5rem;justify-content:flex-start;min-height:2.875rem;padding:.1rem .5rem;border-radius:.45rem;color:white;border:1px solid #63a3fc;font-size:.9375rem;font-weight:700;line-height:1.35;text-align:center}
 .communication-button img{width:1.875rem;height:1.875rem;object-fit:contain;border-radius:50%;flex-shrink:0}
 .communication-button span{flex:1}
@@ -55,7 +55,7 @@ h1{font-size:1.875rem;line-height:1.12;font-weight:700;letter-spacing:.005rem}
 .section-heading{text-align:center;position:relative;z-index:1}
 .section-heading h2{font-size:1.625rem;line-height:1.2;color:var(--color-primary);letter-spacing:.02rem}
 .section-heading p{font-size:1rem;line-height:1.25;color:#6686b5;margin-top:.0625rem}
-.opportunity-grid{display:grid;grid-template-columns:1.1fr 1fr 1.025fr 1.1fr;gap:.875rem;margin-top:.75rem}   /* было -.6875rem: карточки наезжали на подзаголовок секции */
+.opportunity-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.025fr) minmax(0,1.1fr);gap:.875rem;margin-top:.75rem}   /* было -.6875rem: карточки наезжали на подзаголовок секции */
 .opportunity-card{--accent:var(--color-blue);--tint:#ecf3ff;position:relative;min-width:0;border:1px solid var(--color-line);border-radius:var(--radius);padding:.5rem .5625rem 1rem;min-height:24.25rem;background:rgba(255,255,255,.58)}
 .intelligence{--accent:var(--color-teal)}
 .deals{--accent:var(--color-purple);--tint:#edf2ff}
@@ -154,7 +154,7 @@ h1{font-size:1.875rem;line-height:1.12;font-weight:700;letter-spacing:.005rem}
  .trust-grid li+li::before{display:none}
  .trust-grid h2{font-size:.875rem}
  .trust-grid p{font-size:.875rem}
- .site-footer{grid-template-columns:1fr 1fr;gap:.5rem 1.5rem;padding-block:1rem}
+ .site-footer{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem 1.5rem;padding-block:1rem}
  .email{text-align:right}
  .legal-links{justify-content:flex-start}
  .social-links{justify-content:flex-end}
@@ -282,3 +282,6 @@ h1{font-size:1.875rem;line-height:1.12;font-weight:700;letter-spacing:.005rem}
 @media(max-width:360px){.trust-grid h2{font-size:.75rem}.trust-grid li,.trust-grid li+li{grid-template-columns:3rem minmax(0,1fr);gap:.75rem}}
 @media(min-width:1451px){.communication-actions{position:relative;left:-.875rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* защита от горизонтальной прокрутки на телефонах (iOS учитывает только вместе с body); clip, а не hidden, — не ломает sticky */
+html,body{overflow-x:clip}

@@ -463,3 +463,6 @@ h1 span { color: inherit; }   /* 17.11.2026: «О SIMURG» одним цвето
 @media (min-width: 2561px) {
   .hero { min-height: calc(1920px * 224 / 1055); padding-bottom: calc(1920px * 6.7 / 100); background-position: center; }
 }
+
+/* защита от горизонтальной прокрутки на телефонах (iOS учитывает только вместе с body); clip, а не hidden, — не ломает sticky */
+html,body{overflow-x:clip}

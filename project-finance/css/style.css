@@ -365,7 +365,7 @@ h1{
 .process{
   list-style:none;
   display:grid;
-  grid-template-columns: .88fr 1.1fr 1.25fr 1.06fr .96fr 1fr;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.1fr) minmax(0, 1.25fr) minmax(0, 1.06fr) minmax(0, .96fr) minmax(0, 1fr);
   align-items:center;
   gap:2.5rem;
   margin:0;
@@ -1399,3 +1399,6 @@ html{font-size:clamp(16px,1.225vw,20px)}
 @media(min-width:1061px){.hero-side-left{top:max(0px,calc(8.15vw - 42px - 4.625rem))}}
 /* 21.11.2026, просьба заказчика «должна быть по длине как и другие блоки»: тёмная планка подвала — той же ширины и в тех же боковых полях, что блоки страницы (.container); из assets/dark-foot.css она брала min(94%,1400px): на ≥1728 px была уже блоков на 17 px с каждой стороны, на 1280–1536 px шире на 3 px */
 .page-shell .sx-dfoot{width:min(calc(100% - var(--gutter)*2),var(--container-width))}
+
+/* защита от горизонтальной прокрутки на телефонах (iOS учитывает только вместе с body); clip, а не hidden, — не ломает sticky */
+html,body{overflow-x:clip}
